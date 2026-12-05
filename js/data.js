@@ -16,6 +16,7 @@ window.SITE_DATA = {
     phoneDisplay: "+56 9 9827 3635",
     // Número para enlaces de WhatsApp (código de país + número, sin '+' ni espacios)
     whatsappNumber: "56998273635",
+    whatsappDefaultMessage: "Hola, me gustaría hablar con un arquitecto para evaluar mi proyecto.",
     email: "amarq.arquitecto@gmail.com",
     instagramHandle: "@aml.arquitectura",
     instagramUrl: "https://instagram.com/",

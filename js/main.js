@@ -84,7 +84,10 @@
     });
 
     const cleanWa = String(studio.whatsappNumber || "").replace(/[^\d]/g, "");
-    const waHref = cleanWa ? `https://wa.me/${cleanWa}` : "#presupuesto";
+    const waMessage = String(studio.whatsappDefaultMessage || "").trim();
+    const waHref = cleanWa
+      ? `https://wa.me/${cleanWa}${waMessage ? `?text=${encodeURIComponent(waMessage)}` : ""}`
+      : "#presupuesto";
     document.querySelectorAll('[data-site="wa-link"]').forEach((node) => {
       node.setAttribute("href", waHref);
     });
