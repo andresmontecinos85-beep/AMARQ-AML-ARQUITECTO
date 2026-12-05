@@ -20,7 +20,7 @@
   let lastFocusedEl = null;
   let activeCategory =
     (data.budgetOptions && data.budgetOptions.categories && data.budgetOptions.categories[0]) ||
-    "Arquitectura & Diseño";
+    "Arquitectura";
 
   /* --------------------------------------------------------------------------
      UTILIDADES DOM Y SCROLL
@@ -231,7 +231,7 @@
             <button
               type="button"
               class="text-link"
-              data-prefill-category="Trámites DOM"
+              data-prefill-category="Trámites Municipales"
               data-prefill-option="${escapeHtml(item.option)}"
               data-prefill-message="Hola AML, necesito evaluar el trámite: ${escapeHtml(item.title)}. "
             >

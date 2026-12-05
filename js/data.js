@@ -28,7 +28,7 @@ window.SITE_DATA = {
   hero: {
     image: "assets/img/hero-moderno.jpg",
     imageAlt: "Arquitectura contemporánea en hormigón visto, acero y vidrio — AML arquitectura",
-    titleLines: ["Arquitectura,", "trámites y obra."],
+    titleLines: ["Arquitectura,", "construcción y trámites."],
     meta: [
       { label: "Arquitectura", href: "#areas", highlightCard: "arquitectura-diseno" },
       { label: "Construcción", href: "#card-construccion", highlightCard: "construccion" },
@@ -45,9 +45,9 @@ window.SITE_DATA = {
   baseAreas: [
     {
       id: "arquitectura-diseno",
-      eyebrow: "01 · Arquitectura & Diseño",
+      eyebrow: "01 · Arquitectura",
       title: "Proyecto o diseño",
-      category: "Arquitectura & Diseño",
+      category: "Arquitectura",
       option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +",
       image: "assets/img/servicio-ampliacion.png",
       shortSummary:
@@ -67,31 +67,8 @@ window.SITE_DATA = {
       ]
     },
     {
-      id: "tramites-dom",
-      eyebrow: "02 · Trámites DOM",
-      title: "Trámites Municipales",
-      category: "Trámites DOM",
-      option: "Ley del Mono (Ley 20.898)",
-      image: "assets/img/servicio-regularizacion.png",
-      shortSummary:
-        "Regularizaciones, permisos, recepciones, cambios de destino, subdivisiones y loteos ante la Dirección de Obras Municipales.",
-      highlights: [
-        "Ley del Mono (Ley 20.898) y regularización de viviendas o ampliaciones",
-        "Permiso de edificación, recepción definitiva y cambio de destino",
-        "Fusión, subdivisión de terrenos y proyectos de loteo"
-      ],
-      modalDescription:
-        "Evaluamos primero qué tiene permiso y qué no en tu propiedad. Definimos el procedimiento municipal exacto, reunimos solo los antecedentes mínimos necesarios y gestionamos el expediente en la DOM hasta obtener resolución.",
-      deliverables: [
-        "Estudio previo de factibilidad y revisión de expedientes antiguos",
-        "Levantamiento en terreno de superficies con y sin permiso",
-        "Confección y firma profesional de planos y formularios DOM",
-        "Ingreso, respuesta a observaciones y seguimiento hasta aprobación"
-      ]
-    },
-    {
       id: "construccion",
-      eyebrow: "03 · Construcción",
+      eyebrow: "02 · Construcción",
       title: "Construye tu idea.",
       category: "Construcción",
       option: "Construcción — Construye tu idea",
@@ -110,6 +87,29 @@ window.SITE_DATA = {
         "Planificación de avance, materiales y coordinación de cuadrillas",
         "Supervisión técnica continua en obra gruesa y terminaciones",
         "Pruebas de instalaciones y entrega final ordenada"
+      ]
+    },
+    {
+      id: "tramites-dom",
+      eyebrow: "03 · Trámites Municipales",
+      title: "Trámites Municipales",
+      category: "Trámites Municipales",
+      option: "Ley del Mono (Ley 20.898)",
+      image: "assets/img/servicio-regularizacion.png",
+      shortSummary:
+        "Regularizaciones, permisos, recepciones, cambios de destino, subdivisiones y loteos ante la Dirección de Obras Municipales.",
+      highlights: [
+        "Ley del Mono (Ley 20.898) y regularización de viviendas o ampliaciones",
+        "Permiso de edificación, recepción definitiva y cambio de destino",
+        "Fusión, subdivisión de terrenos y proyectos de loteo"
+      ],
+      modalDescription:
+        "Evaluamos primero qué tiene permiso y qué no en tu propiedad. Definimos el procedimiento municipal exacto, reunimos solo los antecedentes mínimos necesarios y gestionamos el expediente en la DOM hasta obtener resolución.",
+      deliverables: [
+        "Estudio previo de factibilidad y revisión de expedientes antiguos",
+        "Levantamiento en terreno de superficies con y sin permiso",
+        "Confección y firma profesional de planos y formularios DOM",
+        "Ingreso, respuesta a observaciones y seguimiento hasta aprobación"
       ]
     }
   ],
@@ -181,12 +181,13 @@ window.SITE_DATA = {
 
   // 6. OPCIONES DINÁMICAS DEL FORMULARIO PRESUPUESTO
   budgetOptions: {
-    categories: ["Arquitectura & Diseño", "Trámites DOM", "Construcción", "Otra consulta"],
+    categories: ["Arquitectura", "Construcción", "Trámites Municipales", "Otra consulta"],
     optionsByCategory: {
-      "Arquitectura & Diseño": [
+      Arquitectura: [
         "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
       ],
-      "Trámites DOM": [
+      Construcción: ["Construcción — Construye tu idea"],
+      "Trámites Municipales": [
         "Ley del Mono (Ley 20.898)",
         "Regularizar mi casa o ampliación",
         "Recepción definitiva o permiso",
@@ -194,7 +195,6 @@ window.SITE_DATA = {
         "Fusión o subdivisión",
         "Loteo"
       ],
-      Construcción: ["Construcción — Construye tu idea"],
       "Otra consulta": ["Otra consulta — Cuéntanos tu caso"]
     }
   },
@@ -209,15 +209,15 @@ window.SITE_DATA = {
     },
     {
       quote:
-        "Nos ayudaron con la regularización por Ley del Mono y el cambio de destino de un local. Nos entregaron la ruta paso a paso y evitaron observaciones innecesarias en la municipalidad.",
-      author: "Carolina P.",
-      work: "Regularización y cambio de destino"
-    },
-    {
-      quote:
         "Construimos nuestra terraza con cubierta y remodelamos el primer piso con total tranquilidad. Hubo orden en la obra y comunicación directa en cada etapa.",
       author: "Federico R.",
       work: "Terraza y remodelación · 34 m²"
+    },
+    {
+      quote:
+        "Nos ayudaron con la regularización por Ley del Mono y el cambio de destino de un local. Nos entregaron la ruta paso a paso y evitaron observaciones innecesarias en la municipalidad.",
+      author: "Carolina P.",
+      work: "Regularización y cambio de destino"
     }
   ]
 };
