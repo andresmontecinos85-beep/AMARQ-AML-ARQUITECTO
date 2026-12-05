@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>AML arquitectura | Arquitectura &amp; Diseño, Tramitología DOM y Construcción</title>
+  <meta name="description" content="AML arquitectura: Arquitectura & Diseño, Trámites DOM (Ley del Mono 20.898, regularizaciones, permisos, recepciones, cambios de destino, subdivisiones y loteos) y Construcción. Antes de presupuestar, evaluamos tu caso.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Librerías de scroll y movimiento (compatibles con file:// y hosting estático) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       HEADER FIJO ADAPTATIVO (TRANSPARENTE SOBRE HERO -> BLANCO AL BAJAR)
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="AML arquitectura Inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+            <path d="M4 20V7L12 4L20 7V20" />
+            <path d="M9 20V12H15V20" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name"><span data-site="name">AML</span> <span class="brand__sub" data-site="subtitle">arquitectura</span></span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#areas">Arquitectura &amp; Diseño</a>
+        <a href="#tramites-municipales">Tramitología</a>
+        <a href="#presupuesto">Presupuesto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+56998273635" class="header-phone" data-site="phone-link">
+          <span data-site="phoneDisplay">+56 9 9827 3635</span>
+        </a>
+        <a href="#presupuesto" class="btn btn--primary btn--sm">Evaluar mi caso</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer__links" aria-label="Navegación móvil">
+      <a href="#areas">Arquitectura &amp; Diseño</a>
+      <a href="#tramites-municipales">Tramitología</a>
+      <a href="#presupuesto">Presupuesto</a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <a href="#presupuesto" class="btn btn--primary">Evaluar mi caso</a>
+      <a href="https://wa.me/56998273635" target="_blank" rel="noopener" class="btn btn--secondary" data-site="wa-link">
+        Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <main class="site-main" id="inicio">
+
+    <!-- ===================================================================
+         1. HERO FULLSCREEN STICKY
+         =================================================================== -->
+    <section class="hero-section" aria-label="Portada">
+      <div class="hero-image-wrap">
+        <img
+          src="assets/img/hero-moderno.jpg"
+          alt="Arquitectura contemporánea en hormigón visto, acero y vidrio — AML arquitectura"
+          class="hero-image"
+          width="1408"
+          height="768"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-headline-box">
+          <h1 data-reveal-01="true" class="hero-title-line">
+            Arquitectura,<br>trámites y obra.
+          </h1>
+          <div class="hero-actions">
+            <a href="#presupuesto" class="hero-cta-link">
+              <span data-hover-reveal="true" class="hero-cta-label" id="hero-primary-cta">Evaluar mi caso</span>
+              <span class="hero-cta-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#areas" class="hero-cta-link">
+              <span data-hover-reveal="true" class="hero-cta-label" id="hero-secondary-cta">Ver áreas</span>
+              <span class="hero-cta-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-inner">
+            <a href="#areas" data-highlight-card="arquitectura-diseno" class="hero-meta-link" data-reveal-01="chars">Arquitectura &amp; Diseño</a>
+            <a href="#tramites-municipales" class="hero-meta-link" data-reveal-01="chars">Trámites DOM</a>
+            <a href="#card-construccion" data-highlight-card="construccion" class="hero-meta-link" data-reveal-01="chars">Construcción</a>
+            <a href="#presupuesto" class="hero-meta-link" data-reveal-01="chars">Evaluación Previa</a>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-bottom-inner">
+            <p data-reveal-01="chars" class="hero-quote">
+              Proyecto, regularización municipal y construcción en un solo lugar.<br>Antes de presupuestar, evaluamos tu caso con claridad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTENIDO PRINCIPAL DIRECTO AL GRANO (4 BLOQUES LIMPIOS)
+         =================================================================== -->
+    <div class="page-content" id="page-content">
+
+      <!-- =================================================================
+           2. LAS 3 ÁREAS BASE + OTRA CONSULTA
+           ================================================================= -->
+      <section class="section section--page" id="areas">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header__lead">
+              <span class="eyebrow">Áreas de trabajo</span>
+              <h2 class="section-title">Arquitectura &amp; Diseño, Trámites DOM y Construcción</h2>
+              <p class="section-subtitle">
+                Tres áreas integradas en un solo estudio para proyectar, regularizar y construir con claridad.
+              </p>
+            </div>
+            <a href="#presupuesto" class="btn btn--secondary btn--sm">Evaluar mi caso</a>
+          </div>
+
+          <div class="services-grid" id="areas-grid"></div>
+
+          <div class="other-inquiry-bar">
+            <div class="other-inquiry-bar__copy">
+              <span class="eyebrow">Otra consulta</span>
+              <h3 class="other-inquiry-bar__title">Cuéntanos tu caso</h3>
+              <p class="other-inquiry-bar__desc">
+                ¿Necesitas evaluar una propiedad antes de comprar o resolver una observación puntual? Escríbenos y revisamos tu situación.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-prefill-category="Otra consulta"
+              data-prefill-option="Otra consulta — Cuéntanos tu caso"
+            >
+              Contar mi caso →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. TRÁMITES MUNICIPALES (DOM)
+           ================================================================= -->
+      <section class="section section--surface" id="tramites-municipales">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header__lead">
+              <span class="eyebrow">Trámites DOM</span>
+              <h2 class="section-title">Trámites Municipales</h2>
+              <p class="section-subtitle">
+                Selecciona el trámite que necesitas para evaluarlo antes de presupuestar.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm"
+              data-prefill-category="Trámites DOM"
+              data-prefill-option="Ley del Mono (Ley 20.898)"
+            >
+              Evaluar mi propiedad
+            </button>
+          </div>
+
+          <div class="tramites-grid" id="tramites-grid"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. OPINIONES DE CLIENTES
+           ================================================================= -->
+      <section class="section section--page" id="opiniones">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header__lead">
+              <span class="eyebrow">Referencias</span>
+              <h2 class="section-title">Experiencias de clientes</h2>
+              <p class="section-subtitle">
+                Casos resueltos en ampliaciones, quinchos, terrazas, regularizaciones y habilitaciones comerciales.
+              </p>
+            </div>
+          </div>
+
+          <div class="reviews-grid" id="reviews-grid"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. FORMULARIO PRESUPUESTO
+           ================================================================= -->
+      <section class="section section--surface" id="presupuesto">
+        <div class="container contact-grid">
+          <div>
+            <span class="eyebrow">Formulario Presupuesto</span>
+            <h2 class="section-title">Antes de presupuestar, evaluamos tu caso</h2>
+
+            <ol class="eval-pillars" id="eval-pillars"></ol>
+
+            <div class="contact-details">
+              <div class="contact-detail">
+                <span class="contact-detail__label">Teléfono / WhatsApp</span>
+                <div class="contact-detail__value">
+                  <a href="https://wa.me/56998273635" target="_blank" rel="noopener" data-site="wa-link">
+                    <span data-site="phoneDisplay">+56 9 9827 3635</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-detail__label">Correo electrónico</span>
+                <div class="contact-detail__value">
+                  <a href="mailto:amarq.arquitecto@gmail.com" data-site="email-link">
+                    <span data-site="email">amarq.arquitecto@gmail.com</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-detail__label">Horario de atención</span>
+                <div class="contact-detail__value" data-site="hours">Lunes a Viernes · 9:00 a 18:30 hrs</div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-detail__label">Instagram</span>
+                <div class="contact-detail__value">
+                  <a href="https://instagram.com/" target="_blank" rel="noopener" data-site="instagram-link">
+                    <span data-site="instagramHandle">@aml.arquitectura</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card" id="contact-form-card">
+            <form id="contact-form" novalidate>
+              <div class="budget-cat-group">
+                <span class="budget-cat-label">Área de consulta *</span>
+                <div class="budget-cat-tabs" id="budget-cat-tabs" role="tablist" aria-label="Área de consulta"></div>
+                <input type="hidden" id="categoria" name="categoria" value="Arquitectura &amp; Diseño">
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <label for="servicio">Servicio o trámite específico *</label>
+                  <select id="servicio" name="servicio" required></select>
+                  <span class="form-error" data-error-for="servicio"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="nombre">Nombre y apellido *</label>
+                  <input type="text" id="nombre" name="nombre" placeholder="Ej: Matías Rojas" required>
+                  <span class="form-error" data-error-for="nombre"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="telefono">Teléfono / WhatsApp *</label>
+                  <input type="tel" id="telefono" name="telefono" placeholder="Ej: +56 9 9827 3635" required>
+                  <span class="form-error" data-error-for="telefono"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="zona">Comuna o sector</label>
+                  <input type="text" id="zona" name="zona" placeholder="Ej: Chicureo / Las Condes / Maipú">
+                  <span class="form-error" data-error-for="zona"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="email">Correo electrónico</label>
+                  <input type="email" id="email" name="email" placeholder="Ej: nombre@correo.cl">
+                  <span class="form-error" data-error-for="email"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="mensaje">Cuéntanos tu caso *</label>
+                  <textarea id="mensaje" name="mensaje" placeholder="Indícanos brevemente qué quieres proyectar, construir o regularizar, superficie aproximada o si cuentas con planos previos..." required></textarea>
+                  <span class="form-error" data-error-for="mensaje"></span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn--primary">Enviar evaluación por WhatsApp</button>
+                  <button type="button" class="btn btn--secondary" id="send-email-btn">Enviar por email</button>
+                </div>
+
+                <div class="form-feedback" id="form-feedback" hidden role="status" aria-live="polite"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.page-content -->
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand__name" data-site="fullName">AML arquitectura</div>
+          <p class="footer-brand__desc">
+            Arquitectura &amp; Diseño, Trámites DOM y Construcción. Evaluamos tu caso con claridad antes de presupuestar.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Secciones</div>
+          <ul class="footer-links">
+            <li><a href="#areas">Arquitectura &amp; Diseño</a></li>
+            <li><a href="#tramites-municipales">Tramitología</a></li>
+            <li><a href="#presupuesto">Presupuesto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Contacto</div>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/56998273635" target="_blank" rel="noopener" data-site="wa-link"><span data-site="phoneDisplay">+56 9 9827 3635</span></a></li>
+            <li><a href="mailto:amarq.arquitecto@gmail.com" data-site="email-link"><span data-site="email">amarq.arquitecto@gmail.com</span></a></li>
+            <li><span data-site="hours">Lunes a Viernes · 9:00 a 18:30 hrs</span></li>
+            <li><a href="https://instagram.com/" target="_blank" rel="noopener" data-site="instagram-link"><span data-site="instagramHandle">@aml.arquitectura</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> <span data-site="fullName">AML arquitectura</span> · Todos los derechos reservados.</span>
+        <span data-site="licenseNote">AML arquitectura</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DETALLE DE ÁREA / SERVICIO
+       ===================================================================== -->
+  <div class="modal" id="service-modal" hidden role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+    <div class="modal__backdrop" data-close-modal="service-modal"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" aria-label="Cerrar detalle del área" data-close-modal="service-modal">&times;</button>
+      <div class="modal__header">
+        <span class="eyebrow" id="service-modal-eyebrow">Detalle del servicio</span>
+        <h3 class="modal__title" id="service-modal-title"></h3>
+      </div>
+      <div class="modal__body-grid">
+        <img src="" alt="" class="modal__img" id="service-modal-img">
+        <div>
+          <p id="service-modal-desc"></p>
+          <ul class="modal__list" id="service-modal-list"></ul>
+          <button type="button" class="btn btn--primary" id="service-modal-cta">Evaluar este servicio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BOTÓN FLOTANTE DISCRETO WHATSAPP
+       ===================================================================== -->
+  <a
+    href="https://wa.me/56998273635"
+    target="_blank"
+    rel="noopener"
+    class="floating-wa"
+    id="floating-wa"
+    aria-label="Consultar por WhatsApp"
+    data-site="wa-link"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+</body>
+</html>
