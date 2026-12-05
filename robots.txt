@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /version-1-guardada/
+Disallow: /version-2-stillform-guardada/
+
+Sitemap: https://amarq.cl/sitemap.xml

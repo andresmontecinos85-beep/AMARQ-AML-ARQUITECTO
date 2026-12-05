@@ -25,6 +25,14 @@ window.SITE_DATA = {
     licenseNote: "AML arquitectura"
   },
 
+  // 1B. SEGUIMIENTO GOOGLE ADS Y GOOGLE ANALYTICS (PEGA TUS IDS CUANDO LOS TENGAS)
+  analytics: {
+    googleAdsId: "",            // Ej: "AW-123456789"
+    googleAdsWhatsappLabel: "", // Ej: "AbCdEfGhIjKlMnOpQrS"
+    googleAdsFormLabel: "",     // Ej: "XyZ1234567890AbCdEf"
+    ga4Id: ""                   // Ej: "G-XXXXXXXXXX"
+  },
+
   // 2. HERO FULLSCREEN STICKY (VERSIÓN 2)
   hero: {
     image: "assets/img/hero-moderno.jpg",
@@ -50,7 +58,7 @@ window.SITE_DATA = {
       title: "Proyecto o diseño",
       category: "Arquitectura",
       option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +",
-      image: "assets/img/servicio-ampliacion.png",
+      image: "assets/img/servicio-ampliacion.jpg",
       shortSummary:
         "Casa nueva, ampliación o remodelación, quinchos, terrazas, cubiertas, y +",
       highlights: [
@@ -73,7 +81,7 @@ window.SITE_DATA = {
       title: "Construye tu idea.",
       category: "Construcción",
       option: "Construcción — Construye tu idea",
-      image: "assets/img/obra-proceso.png",
+      image: "assets/img/obra-proceso.jpg",
       shortSummary:
         "Ejecución de obra nueva, ampliaciones, remodelaciones, quinchos y terrazas con cubicación previa y control técnico.",
       highlights: [
@@ -96,7 +104,7 @@ window.SITE_DATA = {
       title: "Trámites Municipales",
       category: "Trámites Municipales",
       option: "Ley del Mono (Ley 20.898)",
-      image: "assets/img/servicio-regularizacion.png",
+      image: "assets/img/servicio-regularizacion.jpg",
       shortSummary:
         "Regularizaciones, permisos, recepciones, cambios de destino, subdivisiones y loteos ante la Dirección de Obras Municipales.",
       highlights: [

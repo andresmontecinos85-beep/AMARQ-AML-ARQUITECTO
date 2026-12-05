@@ -13,6 +13,7 @@
   if (!data) return;
 
   const studio = data.studio || {};
+  const analytics = data.analytics || {};
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let lenis = null;
@@ -857,6 +858,10 @@
       const url = `https://wa.me/${waNumber}?text=${text}`;
 
       window.open(url, "_blank", "noopener");
+      trackLeadEvent("generate_lead", analytics.googleAdsFormLabel, {
+        method: "whatsapp",
+        category: values.categoria
+      });
 
       if (feedbackEl) {
         feedbackEl.textContent =
@@ -876,6 +881,10 @@
         const body = encodeURIComponent(buildMessageText(values));
         const targetEmail = studio.email || "amarq.arquitecto@gmail.com";
         window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        trackLeadEvent("generate_lead", analytics.googleAdsFormLabel, {
+          method: "email",
+          category: values.categoria
+        });
 
         if (feedbackEl) {
           feedbackEl.textContent =
@@ -1214,6 +1223,85 @@
   }
 
   /* --------------------------------------------------------------------------
+     8. SEGUIMIENTO DE CONVERSIONES (GOOGLE ADS / GA4) Y ATRIBUCIÓN UTM / GCLID
+     -------------------------------------------------------------------------- */
+  function captureAttributionParams() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
+      const captured = {};
+      keys.forEach((key) => {
+        const val = params.get(key);
+        if (val) captured[key] = val;
+      });
+      if (Object.keys(captured).length) {
+        sessionStorage.setItem("amarq_attribution", JSON.stringify(captured));
+      }
+    } catch (_) {}
+  }
+
+  function getAttributionParams() {
+    try {
+      const raw = sessionStorage.getItem("amarq_attribution");
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function initAnalyticsTags() {
+    const adsId = String(analytics.googleAdsId || "").trim();
+    const ga4Id = String(analytics.ga4Id || "").trim();
+    const primaryId = adsId || ga4Id;
+    if (!primaryId) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    if (adsId) window.gtag("config", adsId);
+    if (ga4Id) window.gtag("config", ga4Id);
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryId)}`;
+    document.head.appendChild(script);
+  }
+
+  function trackLeadEvent(eventName, adsLabel, extraParams) {
+    if (typeof window.gtag !== "function") return;
+    const attribution = getAttributionParams();
+    const payload = Object.assign({}, attribution, extraParams || {});
+    window.gtag("event", eventName, payload);
+
+    const adsId = String(analytics.googleAdsId || "").trim();
+    const cleanLabel = String(adsLabel || "").trim();
+    if (adsId && cleanLabel) {
+      window.gtag("event", "conversion", {
+        send_to: `${adsId}/${cleanLabel}`
+      });
+    }
+  }
+
+  function setupAnalyticsAndTracking() {
+    captureAttributionParams();
+    initAnalyticsTags();
+
+    document.addEventListener("click", (event) => {
+      if (event.target.closest('[data-site="wa-link"]')) {
+        trackLeadEvent("whatsapp_click", analytics.googleAdsWhatsappLabel, {
+          source: "direct_whatsapp"
+        });
+      } else if (event.target.closest('[data-site="email-link"]')) {
+        trackLeadEvent("email_click", "", {
+          source: "direct_email"
+        });
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
      INICIALIZACIÓN GENERAL
      -------------------------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", () => {
@@ -1229,6 +1317,7 @@
     setupModals();
     setupNavigation();
     setupContactForm();
+    setupAnalyticsAndTracking();
     setupScrollMotion();
   });
 })();

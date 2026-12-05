@@ -4,14 +4,91 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF">
-  <title>AML arquitectura | Arquitectura, Construcción y Trámites Municipales</title>
-  <meta name="description" content="AML arquitectura: Arquitectura, Construcción y Trámites Municipales (Ley del Mono 20.898, regularizaciones, permisos, recepciones, cambios de destino, subdivisiones y loteos). Antes de presupuestar, evaluamos tu caso.">
+  <title>AmARQ | Arquitectura, Construcción y Trámites Municipales en Santiago</title>
+  <meta name="description" content="AmARQ (AML Arquitectura): proyectos de arquitectura, casas nuevas, ampliaciones, quinchos, construcción y trámites municipales DOM (Ley del Mono 20.898, regularizaciones, permisos, recepciones y cambios de destino) en Santiago y Región Metropolitana. Evaluamos tu caso antes de presupuestar.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://amarq.cl/">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <!-- Pega aquí tu etiqueta de verificación de Google Search Console cuando la generes: -->
+  <!-- <meta name="google-site-verification" content="TU_CODIGO_AQUI"> -->
 
+  <!-- Open Graph / WhatsApp / Redes Sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="AmARQ">
+  <meta property="og:url" content="https://amarq.cl/">
+  <meta property="og:title" content="AmARQ | Arquitectura, Construcción y Trámites Municipales en Santiago">
+  <meta property="og:description" content="Transformamos tus ideas en proyectos viables. Arquitectura, construcción, regularizaciones y trámites DOM en Santiago y Región Metropolitana.">
+  <meta property="og:image" content="https://amarq.cl/assets/img/hero-moderno.jpg">
+  <meta property="og:image:width" content="1408">
+  <meta property="og:image:height" content="768">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AmARQ | Arquitectura, Construcción y Trámites Municipales en Santiago">
+  <meta name="twitter:description" content="Evaluamos tu proyecto desde el primer día: arquitectura, construcción y trámites municipales DOM en Santiago, Chile.">
+  <meta name="twitter:image" content="https://amarq.cl/assets/img/hero-moderno.jpg">
+
+  <link rel="preload" as="image" href="assets/img/hero-moderno.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Datos estructurados para Google (Schema.org ProfessionalService) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "AmARQ — AML Arquitectura",
+    "url": "https://amarq.cl/",
+    "image": "https://amarq.cl/assets/img/hero-moderno.jpg",
+    "description": "Estudio de arquitectura, construcción y trámites municipales DOM (Ley del Mono 20.898, regularizaciones, permisos de edificación, recepciones finales y cambios de destino) en Santiago y Región Metropolitana, Chile.",
+    "telephone": "+56998273635",
+    "email": "amarq.arquitecto@gmail.com",
+    "priceRange": "$$",
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Región Metropolitana de Santiago, Chile"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:30"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de Arquitectura, Construcción y Trámites DOM",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Arquitectura y Diseño (casas nuevas, ampliaciones, quinchos y terrazas)"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Construcción y Ejecución de Obras"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Trámites Municipales DOM (Ley del Mono 20.898, regularizaciones, permisos y recepciones)"
+          }
+        }
+      ]
+    }
+  }
+  </script>
 
   <!-- Librerías de scroll y movimiento (compatibles con file:// y hosting estático) -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
@@ -87,10 +164,12 @@
       <div class="hero-image-wrap">
         <img
           src="assets/img/hero-moderno.jpg"
-          alt="Arquitectura contemporánea en hormigón visto, acero y vidrio — AML arquitectura"
+          alt="Arquitectura contemporánea en hormigón visto, acero y vidrio — AmARQ"
           class="hero-image"
           width="1408"
           height="768"
+          fetchpriority="high"
+          decoding="async"
         >
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
@@ -376,7 +455,7 @@
 
       <div class="footer-bottom">
         <span>© <span id="current-year">2026</span> <span data-site="fullName">AML arquitectura</span> · Todos los derechos reservados.</span>
-        <span data-site="licenseNote">AML arquitectura</span>
+        <span><a href="privacidad.html">Política de privacidad</a> · <span data-site="licenseNote">AML arquitectura</span></span>
       </div>
     </div>
   </footer>
