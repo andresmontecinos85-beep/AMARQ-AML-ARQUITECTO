@@ -21,6 +21,10 @@
   let activeCategory =
     (data.budgetOptions && data.budgetOptions.categories && data.budgetOptions.categories[0]) ||
     "Arquitectura";
+  let activeProjectFilter = "Todos";
+  let showAllProjects = false;
+  let activeProjectList = [];
+  let activeProjectIndex = -1;
 
   /* --------------------------------------------------------------------------
      UTILIDADES DOM Y SCROLL
@@ -247,37 +251,115 @@
       .join("");
   }
 
-  function renderProjects() {
-    const container = document.getElementById("projects-grid");
-    if (!container || !Array.isArray(data.projects)) return;
+  function getProjectFilterTypes(projects) {
+    const preferredOrder = ["Casa nueva", "Ampliación", "Quincho", "Comercial"];
+    const present = new Set(projects.map((p) => p.type));
+    const ordered = preferredOrder.filter((t) => present.has(t));
+    projects.forEach((p) => {
+      if (p.type && !ordered.includes(p.type)) ordered.push(p.type);
+    });
+    return ["Todos", ...ordered];
+  }
 
-    container.innerHTML = data.projects
+  function renderProjects() {
+    const grid = document.getElementById("projects-grid");
+    const filtersHost = document.getElementById("projects-filters");
+    const moreHost = document.getElementById("projects-more");
+    const allProjects = Array.isArray(data.projects) ? data.projects : [];
+    if (!grid || !allProjects.length) return;
+
+    if (filtersHost) {
+      const types = getProjectFilterTypes(allProjects);
+      filtersHost.innerHTML = types
+        .map((type) => {
+          const count =
+            type === "Todos"
+              ? allProjects.length
+              : allProjects.filter((p) => p.type === type).length;
+          const isActive = activeProjectFilter === type;
+          return `
+            <button
+              type="button"
+              class="project-filter-btn ${isActive ? "is-active" : ""}"
+              role="tab"
+              aria-selected="${isActive ? "true" : "false"}"
+              data-project-filter="${escapeHtml(type)}"
+            >
+              <span>${escapeHtml(type)}</span>
+              <span class="project-filter-btn__count">${count}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      filtersHost.querySelectorAll("[data-project-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextFilter = btn.getAttribute("data-project-filter");
+          if (nextFilter === activeProjectFilter) return;
+          activeProjectFilter = nextFilter;
+          showAllProjects = false;
+          renderProjects();
+          if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        });
+      });
+    }
+
+    const filtered =
+      activeProjectFilter === "Todos"
+        ? allProjects
+        : allProjects.filter((p) => p.type === activeProjectFilter);
+
+    const previewLimit = 6;
+    const isLimited =
+      activeProjectFilter === "Todos" && !showAllProjects && filtered.length > previewLimit;
+    const visibleProjects = isLimited ? filtered.slice(0, previewLimit) : filtered;
+    activeProjectList = visibleProjects;
+
+    grid.innerHTML = visibleProjects
       .map(
-        (project) => `
-        <article class="project-card reveal">
+        (project, idx) => `
+        <article
+          class="project-card"
+          role="button"
+          tabindex="0"
+          data-open-project-index="${idx}"
+          aria-label="Ver proyecto: ${escapeHtml(project.title)}"
+        >
           <div class="project-card__media">
-            <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" class="parallax-img" loading="lazy">
+            <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" loading="lazy">
             <span class="project-card__tag">${escapeHtml(project.type)}</span>
           </div>
           <div class="project-card__body">
-            <div>
-              <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
-              <p class="project-card__meta">${escapeHtml(project.meta)}</p>
-            </div>
-            <button
-              type="button"
-              class="text-link project-card__cta"
-              data-prefill-category="${escapeHtml(project.category)}"
-              data-prefill-option="${escapeHtml(project.option)}"
-              data-prefill-message="Hola, me interesa un proyecto similar a: ${escapeHtml(project.title)}. "
-            >
-              Cotizar similar →
-            </button>
+            <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
+            <p class="project-card__desc">${escapeHtml(project.description || "")}</p>
+            <span class="project-card__hint">Ver proyecto →</span>
           </div>
         </article>
       `
       )
       .join("");
+
+    if (moreHost) {
+      if (activeProjectFilter === "Todos" && filtered.length > previewLimit) {
+        moreHost.hidden = false;
+        moreHost.innerHTML = `
+          <button type="button" class="btn btn--secondary" id="toggle-all-projects-btn">
+            ${showAllProjects ? "Mostrar menos" : `Ver los ${filtered.length} proyectos`}
+          </button>
+        `;
+        const toggleBtn = document.getElementById("toggle-all-projects-btn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            showAllProjects = !showAllProjects;
+            renderProjects();
+            if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+          });
+        }
+      } else {
+        moreHost.hidden = true;
+        moreHost.innerHTML = "";
+      }
+    }
   }
 
   function renderReviews() {
@@ -411,6 +493,15 @@
 
   function bindGlobalTriggers() {
     document.addEventListener("click", (event) => {
+      const projectCard = event.target.closest("[data-open-project-index]");
+      if (projectCard) {
+        const idx = Number(projectCard.getAttribute("data-open-project-index"));
+        if (!Number.isNaN(idx)) {
+          openProjectModal(idx, projectCard);
+        }
+        return;
+      }
+
       const serviceBtn = event.target.closest("[data-open-service]");
       if (serviceBtn) {
         openServiceModal(serviceBtn.getAttribute("data-open-service"), serviceBtn);
@@ -423,6 +514,17 @@
         const opt = prefillBtn.getAttribute("data-prefill-option");
         const msg = prefillBtn.getAttribute("data-prefill-message") || "";
         goToBudgetWithPrefill(cat, opt, msg);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const projectCard = event.target.closest("[data-open-project-index]");
+      if (!projectCard) return;
+      event.preventDefault();
+      const idx = Number(projectCard.getAttribute("data-open-project-index"));
+      if (!Number.isNaN(idx)) {
+        openProjectModal(idx, projectCard);
       }
     });
   }
@@ -486,6 +588,38 @@
     openModalElement("service-modal", triggerEl);
   }
 
+  function updateProjectModalView() {
+    if (!activeProjectList.length) return;
+    const total = activeProjectList.length;
+    activeProjectIndex = ((activeProjectIndex % total) + total) % total;
+    const project = activeProjectList[activeProjectIndex];
+    if (!project) return;
+
+    const imgEl = document.getElementById("project-modal-img");
+    const typeEl = document.getElementById("project-modal-type");
+    const counterEl = document.getElementById("project-modal-counter");
+    const titleEl = document.getElementById("project-modal-title");
+    const descEl = document.getElementById("project-modal-desc");
+
+    if (imgEl) {
+      imgEl.src = project.image;
+      imgEl.alt = project.title;
+    }
+    if (typeEl) typeEl.textContent = project.type || "Proyecto";
+    if (counterEl) {
+      counterEl.textContent = `${String(activeProjectIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+    if (titleEl) titleEl.textContent = project.title || "";
+    if (descEl) descEl.textContent = project.description || "";
+  }
+
+  function openProjectModal(index, triggerEl) {
+    if (!activeProjectList.length) return;
+    activeProjectIndex = index;
+    updateProjectModalView();
+    openModalElement("project-modal", triggerEl);
+  }
+
   function setupModals() {
     document.querySelectorAll("[data-close-modal]").forEach((node) => {
       node.addEventListener("click", () => {
@@ -508,10 +642,53 @@
       });
     }
 
+    const prevBtn = document.getElementById("project-modal-prev");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        activeProjectIndex -= 1;
+        updateProjectModalView();
+      });
+    }
+
+    const nextBtn = document.getElementById("project-modal-next");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        activeProjectIndex += 1;
+        updateProjectModalView();
+      });
+    }
+
+    const projectCta = document.getElementById("project-modal-cta");
+    if (projectCta) {
+      projectCta.addEventListener("click", () => {
+        const chosen = activeProjectList[activeProjectIndex];
+        closeModalElement("project-modal");
+        if (chosen) {
+          goToBudgetWithPrefill(
+            chosen.category,
+            chosen.option,
+            `Hola, me interesa cotizar un proyecto similar a "${chosen.title}" (${chosen.type}). `
+          );
+        }
+      });
+    }
+
     document.addEventListener("keydown", (event) => {
+      const projectModal = document.getElementById("project-modal");
+      const isProjectModalOpen = projectModal && !projectModal.hidden;
+
       if (event.key === "Escape") {
         closeModalElement("service-modal");
+        closeModalElement("project-modal");
         closeMobileDrawer();
+      } else if (isProjectModalOpen && event.key === "ArrowLeft") {
+        event.preventDefault();
+        activeProjectIndex -= 1;
+        updateProjectModalView();
+      } else if (isProjectModalOpen && event.key === "ArrowRight") {
+        event.preventDefault();
+        activeProjectIndex += 1;
+        updateProjectModalView();
       }
     });
   }
@@ -983,7 +1160,6 @@
       { parent: "#areas-grid", child: ".service-card" },
       { parent: ".other-inquiry-bar", child: null },
       { parent: "#tramites-grid", child: ".tramite-card" },
-      { parent: "#projects-grid", child: ".project-card" },
       { parent: "#reviews-grid", child: ".review-card" },
       { parent: "#eval-pillars", child: ".eval-pillar" },
       { parent: "#presupuesto", child: ".contact-form-card" }

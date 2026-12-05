@@ -157,38 +157,262 @@ window.SITE_DATA = {
   ],
 
   // 5. GALERÍA DE PROYECTOS DE REFERENCIA (#proyectos)
-  // Para reemplazar por tus proyectos propios: guarda tus fotos en assets/img/
-  // y actualiza image, type, title y meta en esta lista.
+  // Para reemplazar por tus proyectos propios: guarda tus fotos en assets/img/proyectos/
+  // y actualiza image, type, title y description en esta lista.
   projects: [
     {
+      id: "casa-01-secano",
       type: "Casa nueva",
-      title: "Vivienda unifamiliar en hormigón y madera",
-      meta: "Arquitectura y Construcción · Imagen referencial",
-      image: "assets/img/servicio-construccion.png",
+      title: "Casa de secano",
+      description:
+        "Un sendero de grava bordea un árbol de copa ancha y conduce a la entrada, hundida en un muro de tierra apisonada. Las franjas ocres del muro y el perfil bajo de la cubierta acompañan las lomas secas del fondo.",
+      image: "assets/img/proyectos/casa-01-secano.jpg",
       category: "Arquitectura",
-      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +",
+      featured: true
     },
     {
+      id: "ampliacion-01-cocina-ladrillo",
       type: "Ampliación",
-      title: "Ampliación integrada al jardín con deck exterior",
-      meta: "Ampliación y Remodelación · Imagen referencial",
-      image: "assets/img/hero-arquitectura.png",
+      title: "Cocina en casa de ladrillo",
+      description:
+        "Desde el patio se aprecia el encuentro entre el ladrillo de la vivienda y el revestimiento verde de la nueva cocina. La cubierta en dientes de sierra deja entrar luz desde arriba, mientras una ventana ancha abre el mesón hacia el patio.",
+      image: "assets/img/proyectos/ampliacion-01-cocina-ladrillo.jpg",
+      category: "Arquitectura",
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +",
+      featured: true
+    },
+    {
+      id: "quincho-07-barra-basalto-nogal",
+      type: "Quincho",
+      title: "Barra de basalto y nogal",
+      description:
+        "Una barra de basalto con tres taburetes acerca a los invitados a la parrilla. El nogal del mobiliario y la luz bajo los gabinetes dan calidez a la piedra oscura. El costado abierto al jardín deja libre el paso desde el comedor.",
+      image: "assets/img/proyectos/quincho-07-barra-basalto-nogal.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea",
+      featured: true
+    },
+    {
+      id: "comercial-01-panaderia",
+      type: "Comercial",
+      title: "Panadería de barrio",
+      description:
+        "La entrada abierta deja ver un mesón curvo de acero con una selección de hogazas y el horno al fondo del local. La luz de la mañana recorre los azulejos amarillos y el piso de mosaico hasta el umbral de la vereda.",
+      image: "assets/img/proyectos/comercial-01-panaderia.jpg",
+      category: "Trámites Municipales",
+      option: "Cambio de destino o local comercial",
+      featured: true
+    },
+    {
+      id: "casa-02-coigues",
+      type: "Casa nueva",
+      title: "Casa entre coigües",
+      description:
+        "Dos volúmenes de madera oscura se alzan sobre un zócalo de piedra entre coigües y helechos. Las cubiertas a dos aguas enmarcan ventanales cálidos que se distinguen desde el sendero húmedo del bosque.",
+      image: "assets/img/proyectos/casa-02-coigues.jpg",
+      category: "Arquitectura",
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +",
+      featured: true
+    },
+    {
+      id: "quincho-10-borde-piscina",
+      type: "Quincho",
+      title: "Quincho al borde de la piscina",
+      description:
+        "El borde de la piscina acompaña una terraza techada de madera y acero negro. La barra de piedra clara mira al agua y permite conversar con quien cocina frente a la parrilla.",
+      image: "assets/img/proyectos/quincho-10-borde-piscina.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea",
+      featured: true
+    },
+    {
+      id: "ampliacion-02-segundo-piso",
+      type: "Ampliación",
+      title: "Segundo piso en el barrio",
+      description:
+        "Un segundo piso revestido con tejuelas grises se levanta detrás de la línea de la fachada amarilla de la vivienda original. Desde la calle todavía se distinguen el alero de tejas y las ventanas de la planta baja bajo la nueva cubierta metálica.",
+      image: "assets/img/proyectos/ampliacion-02-segundo-piso.jpg",
       category: "Arquitectura",
       option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
     },
     {
+      id: "ampliacion-03-taller-rural",
+      type: "Ampliación",
+      title: "Taller junto a la casa rural",
+      description:
+        "Un vano de piedra en el antiguo muro encalado comunica la casa con el nuevo taller de cerámica. Las vigas de madera y la franja alta de ventanas llevan la mirada a lo largo del recinto, donde la luz lateral alcanza las mesas de trabajo.",
+      image: "assets/img/proyectos/ampliacion-03-taller-rural.jpg",
+      category: "Arquitectura",
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
+    },
+    {
+      id: "ampliacion-04-comedor-patio",
+      type: "Ampliación",
+      title: "Comedor en patio posterior",
+      description:
+        "El nuevo comedor ocupa parte del patio trasero de una casa de dos pisos. Sus puertas vidriadas abren el ancho de la mesa hacia un patio entre medianeros, y el pavimento húmedo refleja la luz del interior.",
+      image: "assets/img/proyectos/ampliacion-04-comedor-patio.jpg",
+      category: "Arquitectura",
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
+    },
+    {
+      id: "ampliacion-05-escritorio-lateral",
+      type: "Ampliación",
+      title: "Escritorio en patio lateral",
+      description:
+        "El antiguo paso lateral se convierte en un escritorio con mesón corrido y repisas de madera. Una cubierta traslúcida ilumina el puesto de trabajo, y la ventana original de la casa conserva la conexión visual entre ambos espacios.",
+      image: "assets/img/proyectos/ampliacion-05-escritorio-lateral.jpg",
+      category: "Arquitectura",
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
+    },
+    {
+      id: "ampliacion-06-dormitorio-estacionamiento",
+      type: "Ampliación",
+      title: "Dormitorio sobre el estacionamiento",
+      description:
+        "Un dormitorio revestido en listones verticales de madera se suma al segundo piso y cubre el estacionamiento. Desde la calle se distingue la ampliación junto al volumen original de la casa, que conserva su techo a dos aguas.",
+      image: "assets/img/proyectos/ampliacion-06-dormitorio-estacionamiento.jpg",
+      category: "Arquitectura",
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
+    },
+    {
+      id: "quincho-01-parrilla-campo",
       type: "Quincho",
-      title: "Quincho equipado con pérgola de madera e isla",
-      meta: "Diseño y Obra · Imagen referencial",
-      image: "assets/img/servicio-quincho.png",
+      title: "Parrilla de campo",
+      description:
+        "Bajo un techo de tejas y vigas de madera, la parrilla de piedra ocupa un extremo del comedor. Una mesa larga con bancos se abre hacia las parras, cuyas hojas proyectan sombras sobre el acceso.",
+      image: "assets/img/proyectos/quincho-01-parrilla-campo.jpg",
       category: "Construcción",
       option: "Construcción — Construye tu idea"
     },
     {
+      id: "quincho-03-refugio-lago",
+      type: "Quincho",
+      title: "Refugio junto al lago",
+      description:
+        "Desde la cabecera de la mesa se ven la parrilla de acero negro, la leña apilada y, al fondo, el lago entre los juncos. La cubierta inclinada de metal y los pilares de madera cobijan el comedor sin cerrar la vista hacia el agua.",
+      image: "assets/img/proyectos/quincho-03-refugio-lago.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      id: "quincho-04-casa-pareada",
+      type: "Quincho",
+      title: "Parrilla en patio de casa pareada",
+      description:
+        "En el patio de una casa pareada, una cubierta metálica reúne la parrilla de ladrillo y la mesa familiar. La parrilla se apoya contra el medianero y deja un paso libre entre el comedor y la puerta de la casa.",
+      image: "assets/img/proyectos/quincho-04-casa-pareada.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      id: "quincho-05-terraza-cubierta",
+      type: "Quincho",
+      title: "Quincho en terraza cubierta",
+      description:
+        "La terraza aprovecha su forma alargada con una banca corrida junto al muro y una parrilla de acero al fondo. Los azulejos verdes enmarcan la zona de cocción y una lucarna ilumina la mesa bajo la cubierta.",
+      image: "assets/img/proyectos/quincho-05-terraza-cubierta.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      id: "quincho-06-patio-jardinera",
+      type: "Quincho",
+      title: "Patio con parrilla y jardinera",
+      description:
+        "Desde el living se abre la vista a un patio con parrilla metálica, mesa redonda y una jardinera elevada. Al atardecer, una guirnalda ilumina el comedor exterior bajo las ventanas de las casas vecinas.",
+      image: "assets/img/proyectos/quincho-06-patio-jardinera.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      id: "quincho-08-comedor-lucarna",
+      type: "Quincho",
+      title: "Comedor bajo la lucarna",
+      description:
+        "La lucarna proyecta las sombras del follaje sobre el muro claro. Una mesa ovalada ocupa el eje entre la parrilla y el jardín lateral, visible a través del ventanal de piso a cielo.",
+      image: "assets/img/proyectos/quincho-08-comedor-lucarna.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      id: "quincho-09-celosias-plegables",
+      type: "Quincho",
+      title: "Pabellón con celosías plegables",
+      description:
+        "Dos pares de celosías de madera se pliegan para abrir el pabellón al jardín. Al atardecer, la luz de la parrilla deja ver el comedor a un lado y un pequeño estar al otro.",
+      image: "assets/img/proyectos/quincho-09-celosias-plegables.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      id: "quincho-11-vitrinas-mimbre",
+      type: "Quincho",
+      title: "Terraza con vitrinas y mimbre",
+      description:
+        "Una lámpara de mimbre cuelga sobre la mesa redonda junto al jardín. La vitrina iluminada se integra al revestimiento de madera y la parrilla ocupa el mesón contiguo, bajo una campana negra.",
+      image: "assets/img/proyectos/quincho-11-vitrinas-mimbre.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      id: "quincho-12-patio-olivo",
+      type: "Quincho",
+      title: "Galería con patio de olivo",
+      description:
+        "El quincho se organiza alrededor de un olivo. Una banca corrida y tres lámparas de vidrio acompañan la galería hasta la parrilla del fondo, mientras el pavimento de terracota conecta los dos lados del patio.",
+      image: "assets/img/proyectos/quincho-12-patio-olivo.jpg",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      id: "comercial-02-tienda-indumentaria",
       type: "Comercial",
-      title: "Habilitación de local en hormigón visto y madera",
-      meta: "Arquitectura y Trámites Municipales · Imagen referencial",
-      image: "assets/img/servicio-habilitacion.png",
+      title: "Tienda de indumentaria",
+      description:
+        "La tienda ocupa una nave de gran altura que conserva sus cerchas metálicas a la vista. Las cortinas burdeos delimitan los probadores, mientras los percheros bajos mantienen despejada la perspectiva hacia el fondo del local.",
+      image: "assets/img/proyectos/comercial-02-tienda-indumentaria.jpg",
+      category: "Trámites Municipales",
+      option: "Cambio de destino o local comercial"
+    },
+    {
+      id: "comercial-03-floreria-esquina",
+      type: "Comercial",
+      title: "Florería de esquina",
+      description:
+        "La carpintería verde oscuro envuelve la esquina y enmarca dos vitrinas llenas de flores. Los ramos y baldes se prolongan hasta la entrada, donde el pavimento mojado refleja los tonos de la fachada.",
+      image: "assets/img/proyectos/comercial-03-floreria-esquina.jpg",
+      category: "Trámites Municipales",
+      option: "Cambio de destino o local comercial"
+    },
+    {
+      id: "comercial-04-minimercado",
+      type: "Comercial",
+      title: "Minimercado del condominio",
+      description:
+        "El minimercado ocupa la planta baja de un edificio residencial. Bajo el toldo, los cajones de frutas y verduras dan a una vereda arbolada con estacionamiento para bicicletas junto a la entrada.",
+      image: "assets/img/proyectos/comercial-04-minimercado.jpg",
+      category: "Trámites Municipales",
+      option: "Cambio de destino o local comercial"
+    },
+    {
+      id: "comercial-05-peluqueria",
+      type: "Comercial",
+      title: "Peluquería de barrio",
+      description:
+        "Tres espejos ovalados y un mueble azul claro ordenan los puestos de esta peluquería. El piso terracota se extiende hasta la vitrina, que deja entrar la luz de la calle y enmarca las fachadas de enfrente.",
+      image: "assets/img/proyectos/comercial-05-peluqueria.jpg",
+      category: "Trámites Municipales",
+      option: "Cambio de destino o local comercial"
+    },
+    {
+      id: "comercial-06-lavanderia",
+      type: "Comercial",
+      title: "Lavandería de barrio",
+      description:
+        "Las lavadoras ocupan un muro revestido con azulejos verde menta. Una mesa central sirve para doblar la ropa y una banca junto al ventanal ofrece un lugar de espera con vista a las casas del barrio.",
+      image: "assets/img/proyectos/comercial-06-lavanderia.jpg",
       category: "Trámites Municipales",
       option: "Cambio de destino o local comercial"
     }

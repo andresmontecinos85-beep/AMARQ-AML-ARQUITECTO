@@ -192,22 +192,24 @@
       </section>
 
       <!-- =================================================================
-           4. PROYECTOS DE REFERENCIA (GALERÍA SIMPLE)
+           4. PROYECTOS DE REFERENCIA (GALERÍA SIMPLE CON FILTROS Y LIGHTBOX)
            ================================================================= -->
       <section class="section section--page" id="proyectos">
         <div class="container">
           <div class="section-header">
             <div class="section-header__lead">
               <span class="eyebrow">Proyectos</span>
-              <h2 class="section-title">Tipologías de proyectos</h2>
+              <h2 class="section-title">Galería de proyectos</h2>
               <p class="section-subtitle">
-                Casas nuevas, ampliaciones, quinchos y habilitaciones comerciales. Imágenes referenciales mientras incorporamos nuestro portafolio actualizado.
+                Referencias de arquitectura en casas nuevas, ampliaciones, quinchos y locales comerciales. Haz clic en cualquier imagen para ver la ficha completa.
               </p>
             </div>
             <a href="#presupuesto" class="btn btn--secondary btn--sm">Cotizar mi proyecto</a>
           </div>
 
+          <div class="projects-filters" id="projects-filters" role="tablist" aria-label="Filtrar proyectos por categoría"></div>
           <div class="projects-grid" id="projects-grid"></div>
+          <div class="projects-more" id="projects-more" hidden></div>
         </div>
       </section>
 
@@ -396,6 +398,32 @@
           <p id="service-modal-desc"></p>
           <ul class="modal__list" id="service-modal-list"></ul>
           <button type="button" class="btn btn--primary" id="service-modal-cta">Evaluar este servicio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL GALERÍA DE PROYECTOS (LIGHTBOX SIMPLE)
+       ===================================================================== -->
+  <div class="modal modal--project" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal__backdrop" data-close-modal="project-modal"></div>
+    <div class="modal__dialog modal__dialog--project">
+      <button type="button" class="modal__close" aria-label="Cerrar proyecto" data-close-modal="project-modal">&times;</button>
+      <div class="project-modal__media">
+        <img src="" alt="" class="project-modal__img" id="project-modal-img">
+        <button type="button" class="project-modal__nav project-modal__nav--prev" id="project-modal-prev" aria-label="Proyecto anterior">&#8592;</button>
+        <button type="button" class="project-modal__nav project-modal__nav--next" id="project-modal-next" aria-label="Siguiente proyecto">&#8594;</button>
+      </div>
+      <div class="project-modal__body">
+        <div class="project-modal__meta-row">
+          <span class="eyebrow" id="project-modal-type"></span>
+          <span class="project-modal__counter" id="project-modal-counter"></span>
+        </div>
+        <h3 class="modal__title" id="project-modal-title"></h3>
+        <p class="project-modal__desc" id="project-modal-desc"></p>
+        <div class="project-modal__actions">
+          <button type="button" class="btn btn--primary btn--sm" id="project-modal-cta">Cotizar un proyecto similar</button>
         </div>
       </div>
     </div>
