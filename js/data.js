@@ -156,7 +156,45 @@ window.SITE_DATA = {
     }
   ],
 
-  // 5. PILARES DE EVALUACIÓN PREVIA ("Antes de presupuestar, evaluamos tu caso")
+  // 5. GALERÍA DE PROYECTOS DE REFERENCIA (#proyectos)
+  // Para reemplazar por tus proyectos propios: guarda tus fotos en assets/img/
+  // y actualiza image, type, title y meta en esta lista.
+  projects: [
+    {
+      type: "Casa nueva",
+      title: "Vivienda unifamiliar en hormigón y madera",
+      meta: "Arquitectura y Construcción · Imagen referencial",
+      image: "assets/img/servicio-construccion.png",
+      category: "Arquitectura",
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
+    },
+    {
+      type: "Ampliación",
+      title: "Ampliación integrada al jardín con deck exterior",
+      meta: "Ampliación y Remodelación · Imagen referencial",
+      image: "assets/img/hero-arquitectura.png",
+      category: "Arquitectura",
+      option: "Proyecto o diseño — Casa nueva, ampliación, remodelación, quinchos, terrazas, cubiertas y +"
+    },
+    {
+      type: "Quincho",
+      title: "Quincho equipado con pérgola de madera e isla",
+      meta: "Diseño y Obra · Imagen referencial",
+      image: "assets/img/servicio-quincho.png",
+      category: "Construcción",
+      option: "Construcción — Construye tu idea"
+    },
+    {
+      type: "Comercial",
+      title: "Habilitación de local en hormigón visto y madera",
+      meta: "Arquitectura y Trámites Municipales · Imagen referencial",
+      image: "assets/img/servicio-habilitacion.png",
+      category: "Trámites Municipales",
+      option: "Cambio de destino o local comercial"
+    }
+  ],
+
+  // 6. PILARES DE EVALUACIÓN PREVIA ("Antes de presupuestar, evaluamos tu caso")
   evaluationPillars: [
     {
       num: "01",

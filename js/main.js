@@ -247,6 +247,39 @@
       .join("");
   }
 
+  function renderProjects() {
+    const container = document.getElementById("projects-grid");
+    if (!container || !Array.isArray(data.projects)) return;
+
+    container.innerHTML = data.projects
+      .map(
+        (project) => `
+        <article class="project-card reveal">
+          <div class="project-card__media">
+            <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" class="parallax-img" loading="lazy">
+            <span class="project-card__tag">${escapeHtml(project.type)}</span>
+          </div>
+          <div class="project-card__body">
+            <div>
+              <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
+              <p class="project-card__meta">${escapeHtml(project.meta)}</p>
+            </div>
+            <button
+              type="button"
+              class="text-link project-card__cta"
+              data-prefill-category="${escapeHtml(project.category)}"
+              data-prefill-option="${escapeHtml(project.option)}"
+              data-prefill-message="Hola, me interesa un proyecto similar a: ${escapeHtml(project.title)}. "
+            >
+              Cotizar similar →
+            </button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
   function renderReviews() {
     const container = document.getElementById("reviews-grid");
     if (!container || !Array.isArray(data.reviews)) return;
@@ -950,6 +983,7 @@
       { parent: "#areas-grid", child: ".service-card" },
       { parent: ".other-inquiry-bar", child: null },
       { parent: "#tramites-grid", child: ".tramite-card" },
+      { parent: "#projects-grid", child: ".project-card" },
       { parent: "#reviews-grid", child: ".review-card" },
       { parent: "#eval-pillars", child: ".eval-pillar" },
       { parent: "#presupuesto", child: ".contact-form-card" }
@@ -1011,6 +1045,7 @@
     hydrateHeroData();
     renderBaseAreas();
     renderTramites();
+    renderProjects();
     renderReviews();
     renderEvalPillars();
     renderCategoryTabs();
