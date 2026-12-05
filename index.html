@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 
@@ -30,27 +30,19 @@
        ===================================================================== -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand" aria-label="AML arquitectura Inicio">
-        <span class="brand__mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
-            <path d="M4 20V7L12 4L20 7V20" />
-            <path d="M9 20V12H15V20" />
-          </svg>
-        </span>
-        <span class="brand__text">
-          <span class="brand__name"><span data-site="name">AML</span> <span class="brand__sub" data-site="subtitle">arquitectura</span></span>
-        </span>
+      <a href="#inicio" class="brand" aria-label="AmARQ Inicio">
+        <span class="brand__wordmark">AmARQ</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#areas">Arquitectura &amp; Diseño</a>
-        <a href="#tramites-municipales">Tramitología</a>
-        <a href="#presupuesto">Presupuesto</a>
+        <a href="#areas" data-highlight-card="arquitectura-diseno">Arquitectura</a>
+        <a href="#card-construccion" data-highlight-card="construccion">Construcción</a>
+        <a href="#tramites-municipales">Trámites</a>
       </nav>
 
       <div class="header-actions">
-        <a href="tel:+56998273635" class="header-phone" data-site="phone-link">
-          <span data-site="phoneDisplay">+56 9 9827 3635</span>
+        <a href="https://wa.me/56998273635" target="_blank" rel="noopener" class="btn btn--secondary btn--sm header-talk-btn" data-site="wa-link">
+          Habla con un arquitecto
         </a>
         <a href="#presupuesto" class="btn btn--primary btn--sm">Evaluar mi caso</a>
         <button
@@ -74,14 +66,14 @@
   <!-- Menú móvil -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <nav class="mobile-drawer__links" aria-label="Navegación móvil">
-      <a href="#areas">Arquitectura &amp; Diseño</a>
-      <a href="#tramites-municipales">Tramitología</a>
-      <a href="#presupuesto">Presupuesto</a>
+      <a href="#areas" data-highlight-card="arquitectura-diseno">Arquitectura</a>
+      <a href="#card-construccion" data-highlight-card="construccion">Construcción</a>
+      <a href="#tramites-municipales">Trámites</a>
     </nav>
     <div class="mobile-drawer__footer">
       <a href="#presupuesto" class="btn btn--primary">Evaluar mi caso</a>
       <a href="https://wa.me/56998273635" target="_blank" rel="noopener" class="btn btn--secondary" data-site="wa-link">
-        Escribir por WhatsApp
+        Habla con un arquitecto
       </a>
     </div>
   </div>
@@ -108,23 +100,13 @@
           <h1 data-reveal-01="true" class="hero-title-line">
             Arquitectura,<br>trámites y obra.
           </h1>
-          <div class="hero-actions">
-            <a href="#presupuesto" class="hero-cta-link">
-              <span data-hover-reveal="true" class="hero-cta-label" id="hero-primary-cta">Evaluar mi caso</span>
-              <span class="hero-cta-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="#areas" class="hero-cta-link">
-              <span data-hover-reveal="true" class="hero-cta-label" id="hero-secondary-cta">Ver áreas</span>
-              <span class="hero-cta-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
         </div>
 
         <div class="hero-meta">
           <div class="hero-meta-inner">
-            <a href="#areas" data-highlight-card="arquitectura-diseno" class="hero-meta-link" data-reveal-01="chars">Arquitectura &amp; Diseño</a>
-            <a href="#tramites-municipales" class="hero-meta-link" data-reveal-01="chars">Trámites DOM</a>
+            <a href="#areas" data-highlight-card="arquitectura-diseno" class="hero-meta-link" data-reveal-01="chars">Arquitectura</a>
             <a href="#card-construccion" data-highlight-card="construccion" class="hero-meta-link" data-reveal-01="chars">Construcción</a>
+            <a href="#tramites-municipales" class="hero-meta-link" data-reveal-01="chars">Trámites Municipales</a>
             <a href="#presupuesto" class="hero-meta-link" data-reveal-01="chars">Evaluación Previa</a>
           </div>
         </div>
@@ -132,7 +114,7 @@
         <div class="hero-bottom">
           <div class="hero-bottom-inner">
             <p data-reveal-01="chars" class="hero-quote">
-              Proyecto, regularización municipal y construcción en un solo lugar.<br>Antes de presupuestar, evaluamos tu caso con claridad.
+              Transformamos tus ideas en proyectos viables.<br>Evaluamos tu proyecto desde el primer día para ofrecerte soluciones claras y eficientes.
             </p>
           </div>
         </div>

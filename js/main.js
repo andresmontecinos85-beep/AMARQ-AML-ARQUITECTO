@@ -811,9 +811,8 @@
     window.gsap
       .timeline({ defaults: { ease: "power3.out" } })
       .from(".hero-image", { scale: 1.08, duration: 1.9, ease: "power2.out" }, 0)
-      .from(".hero-actions", { y: 18, opacity: 0, duration: 0.8 }, 0.35)
-      .from(".hero-meta-inner", { y: 14, opacity: 0, duration: 0.7 }, 0.45)
-      .from(".hero-bottom-inner", { y: 14, opacity: 0, duration: 0.7 }, 0.52);
+      .from(".hero-meta-inner", { y: 14, opacity: 0, duration: 0.7 }, 0.4)
+      .from(".hero-bottom-inner", { y: 14, opacity: 0, duration: 0.7 }, 0.48);
   }
 
   function initHeroExit() {
@@ -977,8 +976,7 @@
     // 6. Indicador de sección activa en la navegación
     const navSections = [
       "#areas",
-      "#tramites-municipales",
-      "#presupuesto"
+      "#tramites-municipales"
     ];
 
     navSections.forEach((selector) => {

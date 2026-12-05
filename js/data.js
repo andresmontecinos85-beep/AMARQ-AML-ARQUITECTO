@@ -29,17 +29,15 @@ window.SITE_DATA = {
     image: "assets/img/hero-moderno.jpg",
     imageAlt: "Arquitectura contemporánea en hormigón visto, acero y vidrio — AML arquitectura",
     titleLines: ["Arquitectura,", "trámites y obra."],
-    primaryCta: { label: "Evaluar mi caso", href: "#presupuesto" },
-    secondaryCta: { label: "Ver áreas", href: "#areas" },
     meta: [
-      { label: "Arquitectura & Diseño", href: "#areas", highlightCard: "arquitectura-diseno" },
-      { label: "Trámites DOM", href: "#tramites-municipales" },
+      { label: "Arquitectura", href: "#areas", highlightCard: "arquitectura-diseno" },
       { label: "Construcción", href: "#card-construccion", highlightCard: "construccion" },
+      { label: "Trámites Municipales", href: "#tramites-municipales" },
       { label: "Evaluación Previa", href: "#presupuesto" }
     ],
     quoteLines: [
-      "Proyecto, regularización municipal y construcción en un solo lugar.",
-      "Antes de presupuestar, evaluamos tu caso con claridad."
+      "Transformamos tus ideas en proyectos viables.",
+      "Evaluamos tu proyecto desde el primer día para ofrecerte soluciones claras y eficientes."
     ]
   },
 
