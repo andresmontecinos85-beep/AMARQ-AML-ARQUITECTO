@@ -35,7 +35,7 @@ window.SITE_DATA = {
 
   // 2. HERO FULLSCREEN STICKY (VERSIÓN 2)
   hero: {
-    image: "assets/img/hero-moderno.jpg",
+    image: "assets/img/hero-amarq.jpg",
     imageAlt: "Arquitectura contemporánea en hormigón visto, acero y vidrio — AML arquitectura",
     titleLines: ["Arquitectura,", "construcción y trámites."],
     meta: [
